@@ -1,0 +1,521 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Photoyana — Films</title>
+  <meta name="description" content="Photoyana films — cinematic short films, behind-the-scenes and film photography." />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700;800&family=Poppins:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root{
+      --accent-1:#ff356b;
+      --accent-2:#ff9a6b;
+      --muted:#64748b;
+      --glass: rgba(255,255,255,0.6);
+      --section-gap:50px;
+      --max-width:1200px;
+    }
+
+    html,body{height:100%; margin:0; padding:0;}
+    body{
+      font-family: 'Poppins', 'Inter', system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+      -webkit-font-smoothing:antialiased;
+      -moz-osx-font-smoothing:grayscale;
+      color:#071024;
+      background: linear-gradient(180deg,#fff 0%, #fbfbff 100%);
+      -webkit-font-variant-ligatures: common-ligatures;
+      -moz-font-feature-settings: "liga" 1;
+      -webkit-text-size-adjust:100%;
+      -ms-text-size-adjust:100%;
+    }
+
+    /* keep header/footer behavior identical to original (sticky header) */
+    header{
+      position:sticky;
+      top:0;
+      left:0;
+      right:0;
+      z-index:50;
+      background:rgba(255,255,255,0.95);
+      backdrop-filter:blur(6px);
+      border-bottom:1px solid rgba(15,23,42,0.04);
+    }
+    .page-offset { padding-top:72px }
+
+    /* typography sizes requested */
+    h1 { font-size:48px; line-height:1.02; margin:0; font-weight:800; }
+    h2 { font-size:36px; font-weight:800; margin:0; }
+    h3 { font-size:24px; font-weight:800; margin:0; }
+    h4, h5, h6 { font-size:20px; font-weight:700; margin:0; }
+    p, span { font-size:16px; line-height:1.5; margin:0; }
+    footer { font-size:17px; }
+
+    main{
+      max-width:var(--max-width);
+      margin:0 auto;
+      padding:64px 20px 80px;
+      box-sizing:border-box;
+      display:block;
+    }
+
+    /* apply equal section gaps */
+    main > * { margin-top: var(--section-gap); }
+    main > *:first-child { margin-top: 0; }
+
+    /* About hero layout */
+    .about-hero{ display:grid; grid-template-columns: 1fr 420px; gap:28px; align-items:start; }
+    @media (max-width:1100px){ .about-hero{ grid-template-columns: 1fr 360px; } }
+    @media (max-width:980px){ .about-hero{ grid-template-columns:1fr; } }
+
+    .hero-card{
+      border-radius:16px;
+      overflow:hidden;
+      background: linear-gradient(180deg, rgba(255,255,255,0.9), rgba(255,255,255,0.75));
+      padding:28px;
+      box-shadow: 0 30px 70px rgba(2,6,23,0.06);
+    }
+
+    .hero-kicker{
+      display:inline-block;
+      padding:8px 12px;
+      border-radius:999px;
+      background: linear-gradient(90deg,var(--accent-1),var(--accent-2));
+      color:white; font-weight:700; font-size:13px;
+    }
+
+    .hero-copy { margin-top:14px; color:var(--muted) }
+
+    .portrait {
+      height:100%;
+      min-height:220px;
+      border-radius:12px;
+      overflow:hidden;
+      box-shadow: 0 18px 40px rgba(2,6,23,0.06);
+      background-size:cover;
+      background-position:center;
+      display:block;
+      position:relative;
+    }
+
+    .gallery-grid{
+      display:grid;
+      grid-template-columns: repeat(3,1fr);
+      gap:12px;
+      margin-top:22px;
+    }
+    @media (max-width:780px){ .gallery-grid{ grid-template-columns:repeat(2,1fr) } }
+    .gallery-item{
+      display:block;
+      height:140px;
+      border-radius:10px;
+      overflow:hidden;
+      background-size:cover;
+      background-position:center;
+      position:relative;
+      box-shadow: 0 12px 30px rgba(2,6,23,0.06);
+      transform:scale(1.02);
+      transition: transform .45s ease, filter .45s ease;
+    }
+    .gallery-item:hover{ transform:scale(1.06) rotate(-0.6deg) }
+
+    .gallery-caption{
+      position:absolute;
+      left:12px;
+      bottom:12px;
+      color:white;
+      font-weight:700;
+      text-shadow:0 8px 20px rgba(2,6,23,0.6);
+      font-size:14px;
+    }
+
+    .stats-strip{
+      margin-top:36px;
+      display:grid;
+      grid-template-columns: repeat(3,1fr);
+      gap:12px;
+      align-items:stretch;
+    }
+    @media (max-width:780px){ .stats-strip{ grid-template-columns:1fr; } }
+    .stat{
+      border-radius:12px;
+      padding:18px;
+      background: linear-gradient(180deg, rgba(255,255,255,0.9), rgba(255,255,255,0.85));
+      box-shadow: 0 14px 34px rgba(2,6,23,0.04);
+      text-align:center;
+    }
+    .stat h3{ font-size:28px; margin-bottom:8px; }
+
+    .approach{
+      display:grid;
+      grid-template-columns: 1fr 1fr;
+      gap:18px;
+      align-items:start;
+    }
+    @media (max-width:980px){ .approach{ grid-template-columns:1fr } }
+
+    .approach-card{
+      padding:18px;
+      border-radius:12px;
+      background: linear-gradient(90deg, rgba(255,53,107,0.03), rgba(255,154,107,0.02));
+      box-shadow: 0 10px 30px rgba(2,6,23,0.03);
+    }
+
+    .feature-row{
+      display:flex;
+      gap:12px;
+      flex-wrap:wrap;
+      align-items:center;
+    }
+    .feature-pill{
+      padding:10px 14px;
+      border-radius:999px;
+      background:linear-gradient(90deg,var(--accent-1),var(--accent-2));
+      color:white;
+      font-weight:700;
+      box-shadow: 0 8px 24px rgba(255,53,107,0.08);
+      display:inline-flex;
+      align-items:center;
+      gap:10px;
+    }
+
+    .about-cta{
+      border-radius:12px;
+      padding:22px;
+      display:flex;
+      gap:18px;
+      align-items:center;
+      justify-content:space-between;
+      background: linear-gradient(90deg, rgba(255,53,107,0.08), rgba(255,154,107,0.06));
+    }
+    @media (max-width:640px){ .about-cta{ flex-direction:column; text-align:center } }
+
+    .fade-up{ transform:translateY(18px); opacity:0; transition:transform .6s cubic-bezier(.2,.9,.2,1), opacity .6s ease }
+    .fade-up.in-view{ transform:none; opacity:1 }
+
+    .focus-ring:focus{ outline:3px solid rgba(99,102,241,0.12); outline-offset:3px; border-radius:6px; }
+
+    @media (max-width:420px){
+      h1{ font-size:36px; }
+      h2{ font-size:28px; }
+      .gallery-item{ height:120px }
+      main { padding:48px 14px 48px; }
+    }
+     .btn-accent {
+            background: linear-gradient(90deg, var(--accent-1), var(--accent-2));
+            color: white;
+            padding: 8px 12px;
+            border-radius: 8px;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            font-weight: 700;
+            text-decoration: none;
+            border: none;
+            cursor: pointer;
+        }
+  </style>
+</head>
+<body>
+
+  <!-- header (kept identical to the original) -->
+  <header class="fixed top-0 left-0 right-0 z-50 bg-white/95 backdrop-blur-sm border-b">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between h-16">
+        <div class="flex items-center gap-3 cursor-pointer focus-ring" role="link" tabindex="0" data-href="index.html" aria-label="Photoyana home">
+          <span class="w-12 h-12 bg-gradient-to-br from-slate-800 to-slate-700 text-white rounded-lg flex items-center justify-center font-bold">P</span>
+          <div class="hidden sm:block">
+            <h6 class="text-lg font-extrabold leading-none">Photoyana</h6>
+            <p class="text-xs text-slate-500 -mt-0.5">Capturing hearts, creating memories</p>
+          </div>
+        </div>
+
+        <nav class="hidden md:flex items-center gap-6 text-sm font-medium" aria-label="Main navigation">
+          <span class="cursor-pointer hover:text-slate-900 focus-ring" data-href="service.html" role="link" tabindex="0">Services</span>
+          <span class="cursor-pointer hover:text-slate-900 focus-ring" data-href="portfolio.html" role="link" tabindex="0">Portfolio</span>
+          <span class="cursor-pointer hover:text-slate-900 focus-ring" data-href="filim.html" role="link" tabindex="0">Films</span>
+          <span class="cursor-pointer hover:text-slate-900 focus-ring" data-href="about.html" role="link" tabindex="0">About</span>
+        </nav>
+
+        <div class="flex items-center gap-3">
+          <div class="hidden sm:flex gap-3 items-center">
+            <a class="focus-ring transform transition-all duration-200 hover:scale-110" href="https://www.facebook.com" aria-label="Facebook">
+              <svg xmlns="http://www.w3.org/2000/svg" class="w-6 h-6" viewBox="0 0 24 24"><defs><linearGradient id="g1" x1="0" x2="1"><stop offset="0" stop-color="#1877F2"/><stop offset="1" stop-color="#0E5DD6"/></linearGradient></defs><rect rx="4" width="24" height="24" fill="url(#g1)"></rect><path d="M15.5 8.5h-1.2c-.3 0-.7.2-.7.6v1.1h1.9l-.3 2.1h-1.6V19h-2.1v-6.6H10v-2.1h1.5V9.6c0-1.5.9-3.6 3.4-3.6.9 0 1.8.1 1.8.1v2z" fill="#fff"/></svg>
+            </a>
+            <a class="focus-ring transform transition-all duration-200 hover:scale-110" href="https://www.instagram.com" aria-label="Instagram">
+              <svg xmlns="http://www.w3.org/2000/svg" class="w-6 h-6" viewBox="0 0 24 24"><defs><linearGradient id="g2" x1="0" x2="1"><stop offset="0" stop-color="#f09433"/><stop offset="1" stop-color="#cc2b5e"/></linearGradient></defs><rect rx="5" width="24" height="24" fill="url(#g2)"></rect><path d="M12 7.2A4.8 4.8 0 1 0 16.8 12 4.8 4.8 0 0 0 12 7.2zm0 7.9a3.1 3.1 0 1 1 3.1-3.1A3.1 3.1 0 0 1 12 15.1z" fill="#fff"/></svg>
+            </a>
+            <a class="focus-ring transform transition-all duration-200 hover:scale-110" href="https://wa.me/916360033129" aria-label="WhatsApp">
+              <svg xmlns="http://www.w3.org/2000/svg" class="w-6 h-6" viewBox="0 0 24 24"><defs><linearGradient id="g3" x1="0" x2="1"><stop offset="0" stop-color="#25D366"/><stop offset="1" stop-color="#128C7E"/></linearGradient></defs><rect rx="4" width="24" height="24" fill="url(#g3)"></rect><path d="M17.2 14.4c-.3-.1-1.9-.9-2.2-1-.3-.1-.5-.1-.8.1-.2.2-.7.8-.9 1-.2.2-.4.2-.7.1-1.3-.6-2.2-1.9-2.5-2.2-.2-.3-.02-.5.15-.7.2-.2.3-.5.5-.8.1-.3 0-.5-.1-.7-.1-.2-.8-1.7-1.1-2.3-.3-.6-.6-.5-.8-.5-.2 0-.4 0-.6 0-.2 0-.5.1-.8.4-.3.3-1 1-1 2.4 0 1.4 1 2.9 1.1 3.1.1.2 1.9 3 4.7 4.1 1.3.5 1.9.6 2.6.5.6-.1 1.8-.7 2.1-1.4.3-.7.3-1.3.2-1.5-.1-.2-.3-.3-.6-.4z" fill="#fff"/></svg>
+            </a>
+          </div>
+
+          <a class="ml-2 inline-flex items-center px-4 py-2 rounded-md text-sm font-semibold btn-accent shadow-sm focus-ring" role="button" tabindex="0" data-href="tel:+916360033129">
+            <span>Call +91 63600 33129</span>
+          </a>
+
+          <button id="mobileMenuBtn" class="md:hidden inline-flex items-center justify-center p-2 rounded-md text-slate-700 hover:bg-slate-100 focus-ring" aria-label="Open menu">
+            <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 8h16M4 16h16" /></svg>
+          </button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <div id="mobileMenu" class="md:hidden hidden border-t bg-white" style="position:relative; z-index:48;">
+    <div class="px-4 pt-4 pb-6 space-y-2">
+      <span class="block py-2 cursor-pointer" data-href="service.html">Services</span>
+      <span class="block py-2 cursor-pointer" data-target="#portfolio">Portfolio</span>
+      <span class="block py-2 cursor-pointer" data-target="#films">Films</span>
+      <span class="block py-2 cursor-pointer" data-target="#about">About</span>
+    </div>
+  </div>
+
+  <!-- MAIN: About screen (h1-h6, p, span only inside content) -->
+  <main class="page-offset" role="main" aria-label="About Photoyana — Photography">
+
+    <div class="about-hero fade-up" aria-labelledby="about-hero-title">
+      <div class="hero-card" role="region" aria-label="About hero text">
+        <span class="hero-kicker" aria-hidden="true">Photography • Storytelling</span>
+
+        <h1 id="about-hero-title" style="margin-top:14px;">Photoyana — Light, Frame, Memory</h1>
+        <p class="hero-copy" style="margin-top:12px;">
+          We make photographs that feel like memory — tactile light, patient composition and colour that lingers. From editorial portraiture to candid wedding moments, each frame is designed to hold feeling.
+        </p>
+
+        <h2 style="margin-top:20px;">What we photograph</h2>
+        <p style="margin-top:10px;">
+          Portraits • Editorial • Weddings • Film stills • Commercial product • Location storytelling. We work both on-location and in small, intentional studio setups.
+        </p>
+
+        <h3 style="margin-top:18px;">How we work</h3>
+        <p style="margin-top:10px;">
+          Observation first — we compose around light and gesture. We prefer natural moments guided by small, human direction rather than staged performances. Colour, texture and negative space inform every edit.
+        </p>
+
+        <h4 style="margin-top:18px;">Services & formats</h4>
+        <p style="margin-top:8px;">
+          Short editorial shoots • Full wedding days • Commercial campaigns • Film-set photography • Multi-day assignments with curated edit packages.
+        </p>
+
+        <h5 style="margin-top:18px;">Our promise</h5>
+        <p style="margin-top:8px;">
+          Thoughtful pre-production, efficient on-set workflow and a crafted edit that respects the subject. Turnaround options available for urgent work.
+        </p>
+      </div>
+
+      <span class="portrait hero-card fade-up" role="img" aria-label="Photographer portrait — Sneha Latha"
+            style="background-image:url('https://picsum.photos/id/1005/1200/900');">
+        <p style="position:absolute; left:18px; bottom:18px; color:white; font-weight:700; text-shadow:0 6px 18px rgba(2,6,23,0.6);">Sneha Latha — Director & Photographer</p>
+      </span>
+    </div>
+
+    <div class="fade-up" style="margin-top:var(--section-gap);" aria-label="Selected photographs">
+      <h2 style="margin-top:0;">Selected work</h2>
+      <p class="hero-copy" style="margin-top:8px;">A short selection highlighting our approach to light and colour. Click to request prints or licensing.</p>
+
+      <div class="gallery-grid" style="margin-top:16px;">
+        <span class="gallery-item" role="img" aria-label="Candid portrait at dusk"
+              style="background-image:url('https://picsum.photos/id/1011/1000/700');">
+          <span class="gallery-caption">Dusk Portrait</span>
+        </span>
+
+        <span class="gallery-item" role="img" aria-label="Editorial street frame"
+              style="background-image:url('https://picsum.photos/id/1021/1000/700');">
+          <span class="gallery-caption">Street Edit</span>
+        </span>
+
+        <span class="gallery-item" role="img" aria-label="Film still with warm tones"
+              style="background-image:url('https://picsum.photos/id/1031/1000/700');">
+          <span class="gallery-caption">Film Still</span>
+        </span>
+
+        <span class="gallery-item" role="img" aria-label="Wedding moment, close-up"
+              style="background-image:url('https://picsum.photos/id/1041/1000/700');">
+          <span class="gallery-caption">Wedding — Intimate</span>
+        </span>
+
+        <span class="gallery-item" role="img" aria-label="Editorial portrait in natural light"
+              style="background-image:url('https://picsum.photos/id/1051/1000/700');">
+          <span class="gallery-caption">Editorial Light</span>
+        </span>
+
+        <span class="gallery-item" role="img" aria-label="Product still with textured background"
+              style="background-image:url('https://picsum.photos/id/1061/1000/700');">
+          <span class="gallery-caption">Product — Texture</span>
+        </span>
+      </div>
+    </div>
+
+    <div class="stats-strip fade-up" style="margin-top:var(--section-gap);" aria-label="Statistics about Photoyana">
+      <div class="stat" role="article" aria-label="Projects completed">
+        <h3>+420</h3>
+        <p style="margin-top:8px; color:var(--muted);">Projects completed across editorial, weddings and film sets</p>
+      </div>
+
+      <div class="stat" role="article" aria-label="Awards & festivals">
+        <h3>12</h3>
+        <p style="margin-top:8px; color:var(--muted);">Selections & awards at international short film and photo festivals</p>
+      </div>
+
+      <div class="stat" role="article" aria-label="Years experience">
+        <h3>9 yrs</h3>
+        <p style="margin-top:8px; color:var(--muted);">Combined experience in photography, motion and editorial art direction</p>
+      </div>
+    </div>
+
+    <div class="approach fade-up" aria-label="Approach to photography">
+      <span class="approach-card" role="region" aria-label="Visual approach">
+        <h3>Visual approach</h3>
+        <p style="margin-top:10px; color:var(--muted);">
+          We prioritise light first — whether available or created. Composition follows the tonal story; we edit to keep the emotional arc intact. Grain, colour and negative space are deliberate choices.
+        </p>
+
+        <h4 style="margin-top:14px;">Editing & color</h4>
+        <p style="margin-top:8px; color:var(--muted);">
+          Custom colour profiles per shoot, subtle grain for texture and patient pacing in sequencing. We deliver high-resolution deliverables for print and web.
+        </p>
+      </span>
+
+      <span class="approach-card" role="region" aria-label="Client process">
+        <h3>Client process</h3>
+        <p style="margin-top:10px; color:var(--muted);">
+          Brief → Scout → Shoot → Edit → Deliver. Communication is central: we keep timelines clear and involve clients at the edit review stage for final sign-off.
+        </p>
+
+        <h4 style="margin-top:14px;">Deliverables</h4>
+        <p style="margin-top:8px; color:var(--muted);">
+          High-res TIFF/JPEG, web-ready galleries, optional prints and licensing packages. Rush options available on request.
+        </p>
+      </span>
+    </div>
+
+    <div class="feature-row fade-up" aria-label="Capabilities & specialities">
+      <span class="feature-pill" role="note">On-location shoots</span>
+      <span class="feature-pill" role="note">Editorial direction</span>
+      <span class="feature-pill" role="note">Multi-camera BTS</span>
+      <span class="feature-pill" role="note">Print-ready files</span>
+      <span class="feature-pill" role="note">Licensing & archive</span>
+    </div>
+
+    <span class="about-cta fade-up" role="region" aria-labelledby="contact-cta">
+      <div style="max-width:70%;">
+        <h3 id="contact-cta">Ready to tell your story in light?</h3>
+        <p style="margin-top:8px; color:var(--muted);">Let's plan a short creative call — discuss format, brief and timeline. We tailor packages to the story, not a template.</p>
+      </div>
+
+      <div style="display:flex; gap:10px; align-items:center;">
+        <span style="display:inline-flex; align-items:center; gap:8px;">
+          <a class="focus-ring" href="mailto:info@photoyana.com" style="background:linear-gradient(90deg,var(--accent-1),var(--accent-2)); color:white; padding:10px 14px; border-radius:8px; font-weight:700; text-decoration:none">Email us</a>
+          <a class="focus-ring" href="tel:+916360033129" style="background:transparent; color:var(--accent-1); padding:10px 14px; border-radius:8px; font-weight:700; text-decoration:none">Call +91 63600 33129</a>
+        </span>
+      </div>
+    </span>
+
+  </main>
+
+  <!-- footer (kept identical to the original) -->
+  <footer class="bg-slate-900 text-slate-200 mt-10">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 grid grid-cols-1 md:grid-cols-3 gap-8">
+      <div>
+        <div class="flex items-center gap-3">
+          <span class="w-10 h-10 bg-white/10 rounded-md flex items-center justify-center text-white font-bold">P</span>
+          <div>
+            <h5 class="font-extrabold">Photoyana</h5>
+            <p class="text-xs text-slate-400">Captured hearts, endless promise</p>
+          </div>
+        </div>
+        <p class="mt-4 text-sm text-slate-400">Photoyana is a team of professional photographers and editors dedicated to bright, cinematic photography in Bangalore.</p>
+      </div>
+
+      <div>
+        <h5 class="font-semibold">Quick Links</h5>
+        <div class="mt-3 space-y-2 text-sm text-slate-400">
+          <span class="block cursor-pointer hover:text-white focus-ring" data-target="#packages">Packages</span>
+          <span class="block cursor-pointer hover:text-white focus-ring" data-target="#portfolio">Portfolio</span>
+          <span class="block cursor-pointer hover:text-white focus-ring" data-target="#contact">Contact</span>
+        </div>
+      </div>
+
+      <div>
+        <h5 class="font-semibold">Contact</h5>
+        <p class="mt-3 text-sm text-slate-400">29, 1st floor, 2nd cross road, Giri Nagar, Bengaluru, Karnataka 560085</p>
+        <p class="mt-2 text-sm text-slate-400">Email: <a class="text-[color:var(--accent-1)]" href="mailto:info@photoyana.com">info@photoyana.com</a></p>
+        <p class="mt-2 text-sm text-slate-400">Phone: <a class="text-[color:var(--accent-1)]" href="tel:+916360033129">+91 63600 33129</a></p>
+
+        <div class="mt-4 flex gap-3 text-sm">
+          <a class="text-slate-400 hover:text-white" href="https://www.facebook.com">Facebook</a>
+          <a class="text-slate-400 hover:text-white" href="https://www.instagram.com">Instagram</a>
+          <a class="text-slate-400 hover:text-white" href="https://www.youtube.com">YouTube</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mt-2 text-center pb-8">
+      <p>© <span id="year"></span> Photoyana. Terms &amp; Conditions | Privacy Policy</p>
+    </div>
+  </footer>
+
+  <!-- scripts (kept and slightly reused) -->
+  <script>
+    (function(){
+      const mobileBtn = document.getElementById('mobileMenuBtn');
+      const mobileMenu = document.getElementById('mobileMenu');
+      if (mobileBtn) {
+        mobileBtn.addEventListener('click', () => mobileMenu.classList.toggle('hidden'));
+        mobileBtn.addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ' ') mobileMenu.classList.toggle('hidden'); });
+      }
+
+      document.getElementById('year').textContent = new Date().getFullYear();
+
+      document.querySelectorAll('[data-target]').forEach(el => {
+        el.addEventListener('click', () => {
+          const t = el.getAttribute('data-target');
+          if (!t) return;
+          const target = document.querySelector(t);
+          if (target) target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        });
+        el.addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ' ') el.click(); });
+      });
+
+      document.querySelectorAll('[data-href]').forEach(el => {
+        el.addEventListener('click', () => {
+          const href = el.getAttribute('data-href');
+          if (!href) return;
+          window.location.href = href;
+        });
+        el.addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ' ') el.click(); });
+      });
+
+      document.addEventListener('keydown', function (e) {
+        if (e.key === 'Tab') document.body.classList.add('keyboard-nav');
+      });
+
+      const observer = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('in-view');
+            observer.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.12 });
+      document.querySelectorAll('.fade-up').forEach((el, i) => {
+        el.style.transitionDelay = `${i * 90}ms`;
+        observer.observe(el);
+      });
+
+      const fallback = (imgSpan) => {
+        // fallback uses a coloured background if image fails (spans can't trigger onerror)
+        imgSpan.style.backgroundColor = '#f3f4f6';
+      };
+
+      document.querySelectorAll('.gallery-item, .portrait').forEach((sp, idx) => {
+        // ensure a fallback background color if image fails to load from remote
+        const bg = window.getComputedStyle(sp).backgroundImage;
+        if (!bg || bg === 'none') fallback(sp);
+      });
+
+    })();
+  </script>
+</body>
+</html>

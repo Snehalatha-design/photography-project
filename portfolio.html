@@ -1,0 +1,489 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Photoyana — Portfolio</title>
+  <meta name="description" content="Photoyana portfolio — colourful photography, editorial, weddings and lifestyle." />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root{
+      --accent-1: #ff356b;
+      --accent-2: #ff9a6b;
+      --muted: #64748b;
+      --card-shadow: 0 18px 40px rgba(2,6,23,0.12);
+    }
+
+    html,body{height:100%}
+    body{
+      font-family: 'Poppins', system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      -webkit-font-smoothing:antialiased;
+      -moz-osx-font-smoothing:grayscale;
+      color:#071024;
+      background: linear-gradient(180deg,#fff 0%, #fbfbff 100%);
+      margin:0;
+    }
+    h1{ font-size:48px; line-height:1.02; margin:0; }
+    h2{ font-size:36px; margin:0; }
+    h3{ font-size:24px; margin:0; }
+    h4,h5,h6{ font-size:20px; margin:0; }
+    p,span{ font-size:16px; margin:0; }
+    footer{ font-size:17px; }
+    section{ padding-top:50px; padding-bottom:50px; }
+    .card-shadow{ box-shadow: var(--card-shadow); border-radius:12px; overflow:hidden; }
+    .focus-ring:focus{ outline: 3px solid rgba(255,53,107,0.14); outline-offset:2px; }
+    .btn-accent{ background: linear-gradient(90deg,var(--accent-1),var(--accent-2)); color:white; }
+    .mosaic-img{ transition: transform .45s ease, filter .45s ease; width:100%; height:100%; object-fit:cover; display:block; }
+    .mosaic-img:hover{ transform: scale(1.04) rotate(-0.4deg); }
+    .portfolio-grid { display:grid; grid-template-columns: repeat(3, 1fr); gap:18px; }
+    @media (max-width:1024px){ .portfolio-grid { grid-template-columns: repeat(2, 1fr); } }
+    @media (max-width:640px){ .portfolio-grid { grid-template-columns: 1fr; } }
+    .project-card { position:relative; height:320px; display:block; border-radius:12px; overflow:hidden; }
+    .project-meta { position:absolute; left:18px; bottom:18px; right:18px; background: linear-gradient(180deg, rgba(2,6,23,0.06), rgba(255,255,255,0.06)); padding:14px; border-radius:10px; backdrop-filter: blur(6px); }
+    .project-meta span { display:inline-block; margin-right:10px; font-weight:600; font-size:13px; color:rgba(255,255,255,0.95); }
+    .project-title { color:white; font-weight:700; text-shadow: 0 8px 30px rgba(2,6,23,0.45); }
+    .strip { display:flex; gap:8px; margin-top:18px; }
+    .strip img { width:100%; height:120px; object-fit:cover; border-radius:8px; flex:1 1 0; }
+    .animated { transform: translateY(18px); opacity:0; transition: transform .6s cubic-bezier(.2,.9,.2,1), opacity .6s ease; }
+    .animated.in-view { transform: translateY(0); opacity:1; }
+    .keyboard-nav :focus { outline: 3px solid rgba(2,6,23,0.06); }
+    @media (prefers-reduced-motion: reduce){
+      .animated { transition: none; transform:none; opacity:1; }
+      .mosaic-img{ transition:none; }
+    }
+
+    .typer-wrap { display:flex; align-items:center; gap:16px; flex-wrap:wrap; }
+    .typer-line { font-size:48px; font-weight:800; line-height:1.02; letter-spacing:-0.02em; white-space:nowrap; overflow:hidden; }
+    .typer-cursor { width:4px; height:1.05em; background:var(--accent-1); display:inline-block; margin-left:6px; animation:blinkCursor 900ms steps(2) infinite; vertical-align:middle; border-radius:2px; }
+    @keyframes blinkCursor { 0%,50%{opacity:1} 51%,100%{opacity:0} }
+
+    .typer-small { display:block; margin-top:8px; color:var(--muted); font-size:16px; max-width:720px; }
+
+    .feat-carousel { display:flex; gap:14px; overflow-x:auto; scroll-snap-type:x mandatory; padding-bottom:8px; -webkit-overflow-scrolling:touch; }
+    .feat-slide { min-width:320px; scroll-snap-align:center; border-radius:12px; overflow:hidden; background:#fff; box-shadow: 0 12px 30px rgba(2,6,23,0.08); display:flex; flex-direction:column; }
+    .feat-slide img{ width:100%; height:200px; object-fit:cover; display:block; }
+    .feat-body{ padding:14px; }
+    .feat-meta{ display:flex; gap:8px; align-items:center; margin-top:8px; color:var(--muted); font-size:14px; }
+
+    .testimonials { display:grid; grid-template-columns:repeat(3,1fr); gap:14px; }
+    @media (max-width:900px){ .testimonials { grid-template-columns:repeat(1,1fr); } }
+    .testimonial-card { padding:18px; border-radius:12px; background:linear-gradient(180deg, rgba(255,255,255,0.9), #fff); box-shadow: 0 12px 30px rgba(2,6,23,0.06); transform:translateY(22px); opacity:0; transition:transform .6s ease, opacity .6s ease; }
+    .testimonial-card.in-view { transform:none; opacity:1; }
+    .testimonial-quote{ font-style:italic; color:#0b1220; }
+    .testimonial-author{ margin-top:10px; font-weight:700; color:var(--muted); }
+
+    .services-row { display:flex; gap:12px; flex-wrap:wrap; align-items:center; margin-top:12px; }
+    .service-badge { padding:10px 14px; border-radius:999px; background:linear-gradient(90deg, rgba(255,53,107,0.09), rgba(255,154,107,0.06)); border:1px solid rgba(255,53,107,0.06); cursor:pointer; transition:transform .22s ease, box-shadow .22s ease; font-weight:600; }
+    .service-badge:hover{ transform:translateY(-6px) scale(1.02); box-shadow: 0 12px 26px rgba(255,53,107,0.08); }
+
+    .newsletter-wrap { display:flex; gap:16px; align-items:center; flex-wrap:wrap; margin-top:14px; }
+    .newsletter-input { position:relative; min-width:260px; flex:1 1 360px; }
+    .news-field { width:100%; padding:12px 14px; border-radius:10px; border:1px solid rgba(7,16,36,0.06); font-size:16px; outline:none; transition:box-shadow .18s ease, border-color .18s ease; }
+    .news-field:focus{ box-shadow:0 8px 24px rgba(11,18,36,0.06); border-color:var(--accent-1); }
+    .news-label{ position:absolute; top:50%; left:14px; transform:translateY(-50%); pointer-events:none; color:var(--muted); transition:all .18s ease; font-size:14px; }
+    .news-field:not(:placeholder-shown) + .news-label, .news-field:focus + .news-label { transform:translateY(-135%); font-size:12px; color:var(--accent-1); }
+
+    .muted { color:var(--muted); }
+    .kicker { font-size:13px; color:var(--accent-2); font-weight:700; display:inline-block; margin-bottom:8px; }
+
+    @media (max-width:640px){
+      .typer-line { font-size:34px; }
+      .feat-slide{ min-width:260px; }
+    }
+
+    /* Fix spacing when header is fixed: header height is 64px (h-16). Adjust if header class changes. */
+    .page-offset { padding-top:72px; }
+  </style>
+</head>
+<body>
+
+  <header class="fixed top-0 left-0 right-0 z-50 bg-white/95 backdrop-blur-sm border-b">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between h-16">
+        <div class="flex items-center gap-3 cursor-pointer focus-ring" role="link" tabindex="0" data-href="index.html" aria-label="Photoyana home">
+          <span class="w-12 h-12 bg-gradient-to-br from-slate-800 to-slate-700 text-white rounded-lg flex items-center justify-center font-bold">P</span>
+          <div class="hidden sm:block">
+            <h6 class="text-lg font-extrabold leading-none">Photoyana</h6>
+            <p class="text-xs text-slate-500 -mt-0.5">Capturing hearts, creating memories</p>
+          </div>
+        </div>
+
+        <nav class="hidden md:flex items-center gap-6 text-sm font-medium" aria-label="Main navigation">
+          <span class="cursor-pointer hover:text-slate-900 focus-ring" data-href="service.html" role="link" tabindex="0">Services</span>
+          <span class="cursor-pointer hover:text-slate-900 focus-ring" data-href="portfolio.html" role="link" tabindex="0">Portfolio</span>
+          <span class="cursor-pointer hover:text-slate-900 focus-ring" data-href="filim.html" role="link" tabindex="0">Films</span>
+          <span class="cursor-pointer hover:text-slate-900 focus-ring" data-href="about.html" role="link" tabindex="0">About</span>
+        </nav>
+
+        <div class="flex items-center gap-3">
+          <div class="hidden sm:flex gap-3 items-center">
+            <a class="focus-ring transform transition-all duration-200 hover:scale-110" href="https://www.facebook.com" aria-label="Facebook">
+              <svg xmlns="http://www.w3.org/2000/svg" class="w-6 h-6" viewBox="0 0 24 24"><defs><linearGradient id="g1" x1="0" x2="1"><stop offset="0" stop-color="#1877F2"/><stop offset="1" stop-color="#0E5DD6"/></linearGradient></defs><rect rx="4" width="24" height="24" fill="url(#g1)"></rect><path d="M15.5 8.5h-1.2c-.3 0-.7.2-.7.6v1.1h1.9l-.3 2.1h-1.6V19h-2.1v-6.6H10v-2.1h1.5V9.6c0-1.5.9-3.6 3.4-3.6.9 0 1.8.1 1.8.1v2z" fill="#fff"/></svg>
+            </a>
+            <a class="focus-ring transform transition-all duration-200 hover:scale-110" href="https://www.instagram.com" aria-label="Instagram">
+              <svg xmlns="http://www.w3.org/2000/svg" class="w-6 h-6" viewBox="0 0 24 24"><defs><linearGradient id="g2" x1="0" x2="1"><stop offset="0" stop-color="#f09433"/><stop offset="1" stop-color="#cc2b5e"/></linearGradient></defs><rect rx="5" width="24" height="24" fill="url(#g2)"></rect><path d="M12 7.2A4.8 4.8 0 1 0 16.8 12 4.8 4.8 0 0 0 12 7.2zm0 7.9a3.1 3.1 0 1 1 3.1-3.1A3.1 3.1 0 0 1 12 15.1z" fill="#fff"/></svg>
+            </a>
+            <a class="focus-ring transform transition-all duration-200 hover:scale-110" href="https://wa.me/916360033129" aria-label="WhatsApp">
+              <svg xmlns="http://www.w3.org/2000/svg" class="w-6 h-6" viewBox="0 0 24 24"><defs><linearGradient id="g3" x1="0" x2="1"><stop offset="0" stop-color="#25D366"/><stop offset="1" stop-color="#128C7E"/></linearGradient></defs><rect rx="4" width="24" height="24" fill="url(#g3)"></rect><path d="M17.2 14.4c-.3-.1-1.9-.9-2.2-1-.3-.1-.5-.1-.8.1-.2.2-.7.8-.9 1-.2.2-.4.2-.7.1-1.3-.6-2.2-1.9-2.5-2.2-.2-.3-.02-.5.15-.7.2-.2.3-.5.5-.8.1-.3 0-.5-.1-.7-.1-.2-.8-1.7-1.1-2.3-.3-.6-.6-.5-.8-.5-.2 0-.4 0-.6 0-.2 0-.5.1-.8.4-.3.3-1 1-1 2.4 0 1.4 1 2.9 1.1 3.1.1.2 1.9 3 4.7 4.1 1.3.5 1.9.6 2.6.5.6-.1 1.8-.7 2.1-1.4.3-.7.3-1.3.2-1.5-.1-.2-.3-.3-.6-.4z" fill="#fff"/></svg>
+            </a>
+          </div>
+
+          <a class="ml-2 inline-flex items-center px-4 py-2 rounded-md text-sm font-semibold btn-accent shadow-sm focus-ring" role="button" tabindex="0" data-href="tel:+916360033129">
+            <span>Call +91 63600 33129</span>
+          </a>
+
+          <button id="mobileMenuBtn" class="md:hidden inline-flex items-center justify-center p-2 rounded-md text-slate-700 hover:bg-slate-100 focus-ring" aria-label="Open menu">
+            <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 8h16M4 16h16" /></svg>
+          </button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <div id="mobileMenu" class="md:hidden hidden border-t bg-white" style="position:relative; z-index:48;">
+    <div class="px-4 pt-4 pb-6 space-y-2">
+      <span class="block py-2 cursor-pointer" data-href="service.html">Services</span>
+      <span class="block py-2 cursor-pointer" data-target="#portfolio">Portfolio</span>
+      <span class="block py-2 cursor-pointer" data-target="#films">Films</span>
+      <span class="block py-2 cursor-pointer" data-target="#about">About</span>
+    </div>
+  </div>
+
+  <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 page-offset">
+    <section aria-labelledby="portfolio-hero" style="padding-top:50px; padding-bottom:24px;">
+      <h1 id="portfolio-hero" class="font-extrabold">Selected Work — Photography Portfolio</h1>
+      <p class="mt-4 text-slate-600">A curated edit of recent shoots — weddings, editorial, portraits and colorful lifestyle imagery.</p>
+    </section>
+
+    <section aria-labelledby="type-hero" style="padding-bottom:30px;">
+      <div class="typer-wrap">
+        <div>
+          <div class="typer-line" id="typerLine" aria-hidden="true"></div><span class="typer-cursor" aria-hidden="true"></span>
+          <div class="typer-small">Bright, cinematic frames &mdash; <strong>storytelling through colour, light and candid moments.</strong></div>
+        </div>
+        <div class="ml-auto hidden md:block">
+          <div class="kicker">Featured</div>
+          <div class="muted">New edit: "Sunsets & Streets" — available for booking</div>
+        </div>
+      </div>
+    </section>
+
+    <section id="portfolio" aria-labelledby="portfolio-heading" style="padding-bottom:50px;">
+      <h2 id="portfolio-heading" class="font-extrabold sr-only">Portfolio grid</h2>
+      <div class="portfolio-grid" role="list" aria-label="Project list">
+        <a class="project-card card-shadow animated" href="#project-1" role="listitem" tabindex="0" aria-label="Editorial — Sunlit Streets">
+          <img loading="lazy" src="https://picsum.photos/id/1067/1200/900" alt="Editorial — Sunlit Streets" class="mosaic-img" />
+          <div class="project-meta">
+            <h3 class="project-title">Editorial — Sunlit Streets</h3>
+            <p class="mt-2">A vibrant street-style editorial exploring warm tones, motion, and natural light.</p>
+            <span class="mt-2" style="display:inline-block;color:rgba(255,255,255,0.85);font-weight:600;">Editorial</span>
+            <span style="display:inline-block;color:rgba(255,255,255,0.8);margin-left:8px;">Bangalore • 2025</span>
+          </div>
+        </a>
+        <a class="project-card card-shadow animated" href="#project-2" role="listitem" tabindex="0" aria-label="Wedding — R & A">
+          <img loading="lazy" src="https://picsum.photos/id/1025/1200/900" alt="Wedding — R and A" class="mosaic-img" />
+          <div class="project-meta">
+            <h3 class="project-title">Wedding — R &amp; A</h3>
+            <p class="mt-2">Full-day coverage blending candid moments with editorial-style portraits.</p>
+            <span class="" style="display:inline-block;color:rgba(255,255,255,0.85);font-weight:600;">Wedding</span>
+            <span style="display:inline-block;color:rgba(255,255,255,0.8);margin-left:8px;">Destination • Highlights</span>
+          </div>
+        </a>
+        <a class="project-card card-shadow animated" href="#project-3" role="listitem" tabindex="0" aria-label="Maternity — Soft Light">
+          <img loading="lazy" src="https://picsum.photos/id/1012/1200/900" alt="Maternity — Soft Light" class="mosaic-img" />
+          <div class="project-meta">
+            <h3 class="project-title">Maternity — Soft Light</h3>
+            <p class="mt-2">Studio and on-location maternity portraits with soft palettes and gentle direction.</p>
+            <span style="display:inline-block;color:rgba(255,255,255,0.85);font-weight:600;">Maternity</span>
+            <span style="display:inline-block;color:rgba(255,255,255,0.8);margin-left:8px;">Studio • Bespoke</span>
+          </div>
+        </a>
+        <a class="project-card card-shadow animated" href="#project-4" role="listitem" tabindex="0" aria-label="Portrait — The Quiet Gaze">
+          <img loading="lazy" src="https://picsum.photos/id/1005/1200/900" alt="Portrait — The Quiet Gaze" class="mosaic-img" />
+          <div class="project-meta">
+            <h3 class="project-title">Portrait — The Quiet Gaze</h3>
+            <p class="mt-2">Close-up portraits with directional light and minimal styling.</p>
+            <span style="display:inline-block;color:rgba(255,255,255,0.85);font-weight:600;">Portrait</span>
+            <span style="display:inline-block;color:rgba(255,255,255,0.8);margin-left:8px;">Studio</span>
+          </div>
+        </a>
+        <a class="project-card card-shadow animated" href="#project-5" role="listitem" tabindex="0" aria-label="Lifestyle — Market Mornings">
+          <img loading="lazy" src="https://picsum.photos/id/1016/1200/900" alt="Lifestyle — Market Mornings" class="mosaic-img" />
+          <div class="project-meta">
+            <h3 class="project-title">Lifestyle — Market Mornings</h3>
+            <p class="mt-2">Documentary-style lifestyle frames shot on location — colour-forward storytelling.</p>
+            <span style="display:inline-block;color:rgba(255,255,255,0.85);font-weight:600;">Lifestyle</span>
+            <span style="display:inline-block;color:rgba(255,255,255,0.8);margin-left:8px;">On location</span>
+          </div>
+        </a>
+        <a class="project-card card-shadow animated" href="#project-6" role="listitem" tabindex="0" aria-label="Commercial — Brand Lookbook">
+          <img loading="lazy" src="https://picsum.photos/id/1035/1200/900" alt="Commercial — Brand Lookbook" class="mosaic-img" />
+          <div class="project-meta">
+            <h3 class="project-title">Commercial — Brand Lookbook</h3>
+            <p class="mt-2">Tight brand direction with studio and location combination for product & lifestyle.</p>
+            <span style="display:inline-block;color:rgba(255,255,255,0.85);font-weight:600;">Commercial</span>
+            <span style="display:inline-block;color:rgba(255,255,255,0.8);margin-left:8px;">Lookbook</span>
+          </div>
+        </a>
+      </div>
+
+      <div class="strip animated" style="margin-top:28px;">
+        <img loading="lazy" src="https://picsum.photos/id/1018/800/600" alt="gallery 1" />
+        <img loading="lazy" src="https://picsum.photos/id/1019/800/600" alt="gallery 2" />
+        <img loading="lazy" src="https://picsum.photos/id/1020/800/600" alt="gallery 3" />
+      </div>
+
+      <div style="margin-top:18px;">
+        <h4 class="font-semibold mt-2">About this edit</h4>
+        <p class="mt-2 text-slate-600">This selection highlights our approach to colour, light and candid storytelling across genres.</p>
+      </div>
+    </section>
+
+    <section aria-labelledby="featured-heading" style="padding-top:30px; padding-bottom:30px;">
+      <div class="kicker">Featured Projects</div>
+      <h3 id="featured-heading" class="mt-2">Selected shorts — quick view</h3>
+      <div class="feat-carousel" aria-label="Featured projects carousel" tabindex="0" role="region" style="margin-top:14px;">
+        <article class="feat-slide" role="article" aria-label="Sunset Streets">
+          <img src="https://picsum.photos/id/1043/1000/600" alt="Sunset Streets" loading="lazy" />
+          <div class="feat-body">
+            <strong>Sunset Streets</strong>
+            <div class="feat-meta"><span class="muted">Editorial</span><span class="muted">• Bangalore</span></div>
+            <p class="muted" style="margin-top:8px;">A playful edit capturing warm tones and busy silhouettes.</p>
+          </div>
+        </article>
+
+        <article class="feat-slide" role="article" aria-label="R & A highlights">
+          <img src="https://picsum.photos/id/1025/1000/600" alt="R & A highlights" loading="lazy" />
+          <div class="feat-body">
+            <strong>R &amp; A — Highlights</strong>
+            <div class="feat-meta"><span class="muted">Wedding</span><span class="muted">• Destination</span></div>
+            <p class="muted" style="margin-top:8px;">Candid moments paired with editorial portraits.</p>
+          </div>
+        </article>
+
+        <article class="feat-slide" role="article" aria-label="Market Mornings">
+          <img src="https://picsum.photos/id/1016/1000/600" alt="Market Mornings" loading="lazy" />
+          <div class="feat-body">
+            <strong>Market Mornings</strong>
+            <div class="feat-meta"><span class="muted">Lifestyle</span><span class="muted">• On location</span></div>
+            <p class="muted" style="margin-top:8px;">Documentary frames showing local colours.</p>
+          </div>
+        </article>
+      </div>
+      <div class="muted" style="margin-top:10px;">Swipe or scroll horizontally to browse more.</div>
+    </section>
+
+    <section aria-labelledby="testimonials-heading" style="padding-top:30px; padding-bottom:30px;">
+      <div class="kicker">What people say</div>
+      <h3 id="testimonials-heading" class="mt-2">Client testimonials</h3>
+      <div class="testimonials" style="margin-top:14px;">
+        <blockquote class="testimonial-card" data-inview>
+          <p class="testimonial-quote">"Photoyana turned our wedding into a cinematic story — they were calm, creative and attentive to every light." </p>
+          <div class="testimonial-author">— R &amp; A, Bangalore</div>
+        </blockquote>
+
+        <blockquote class="testimonial-card" data-inview>
+          <p class="testimonial-quote">"The editorial shoot exceeded expectations — color, direction and timing were perfect." </p>
+          <div class="testimonial-author">— L. Menon, Creative Director</div>
+        </blockquote>
+
+        <blockquote class="testimonial-card" data-inview>
+          <p class="testimonial-quote">"Fast turnaround, excellent retouching and friendly team. Highly recommend for family portraits." </p>
+          <div class="testimonial-author">— S. Karthik</div>
+        </blockquote>
+      </div>
+    </section>
+
+    <section aria-labelledby="services-heading" style="padding-top:30px; padding-bottom:30px;">
+      <div class="kicker">Offerings</div>
+      <h3 id="services-heading" class="mt-2">Services at a glance</h3>
+
+      <div class="services-row" aria-hidden="false">
+        <button class="service-badge focus-ring" type="button">Weddings</button>
+        <button class="service-badge focus-ring" type="button">Editorial</button>
+        <button class="service-badge focus-ring" type="button">Portraits</button>
+        <button class="service-badge focus-ring" type="button">Maternity</button>
+        <button class="service-badge focus-ring" type="button">Commercial</button>
+      </div>
+
+      <div class="newsletter-wrap" role="form" aria-label="Newsletter signup" style="margin-top:18px;">
+        <div class="newsletter-input">
+          <input class="news-field" id="emailField" type="email" placeholder=" " aria-label="Email address" />
+          <label class="news-label" for="emailField">Enter your email for updates</label>
+        </div>
+        <button class="btn-accent inline-flex items-center px-4 py-2 rounded-md text-sm font-semibold focus-ring" id="subscribeBtn">Subscribe</button>
+      </div>
+      <div class="muted" style="margin-top:8px;">No spam — just occasional updates and new edits.</div>
+    </section>
+
+    <section aria-labelledby="portfolio-cta" style="padding-bottom:50px;">
+      <h5 id="portfolio-cta" class="font-semibold">Work with us</h5>
+      <p class="mt-2 text-slate-600">Interested in booking or custom projects? Call or WhatsApp to check availability and get a custom quote.</p>
+      <div style="margin-top:14px;">
+        <a class="btn-accent inline-flex items-center px-4 py-2 rounded-md text-sm font-semibold focus-ring" href="tel:+916360033129">Call +91 63600 33129</a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="bg-slate-900 text-slate-200 mt-10">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 grid grid-cols-1 md:grid-cols-3 gap-8">
+      <div>
+        <div class="flex items-center gap-3">
+          <span class="w-10 h-10 bg-white/10 rounded-md flex items-center justify-center text-white font-bold">P</span>
+          <div>
+            <h5 class="font-extrabold">Photoyana</h5>
+            <p class="text-xs text-slate-400">Captured hearts, endless promise</p>
+          </div>
+        </div>
+        <p class="mt-4 text-sm text-slate-400">Photoyana is a team of professional photographers and editors dedicated to bright, cinematic photography in Bangalore.</p>
+      </div>
+
+      <div>
+        <h5 class="font-semibold">Quick Links</h5>
+        <div class="mt-3 space-y-2 text-sm text-slate-400">
+          <span class="block cursor-pointer hover:text-white focus-ring" data-target="#packages">Packages</span>
+          <span class="block cursor-pointer hover:text-white focus-ring" data-target="#portfolio">Portfolio</span>
+          <span class="block cursor-pointer hover:text-white focus-ring" data-target="#contact">Contact</span>
+        </div>
+      </div>
+
+      <div>
+        <h5 class="font-semibold">Contact</h5>
+        <p class="mt-3 text-sm text-slate-400">29, 1st floor, 2nd cross road, Giri Nagar, Bengaluru, Karnataka 560085</p>
+        <p class="mt-2 text-sm text-slate-400">Email: <a class="text-[color:var(--accent-1)]" href="mailto:info@photoyana.com">info@photoyana.com</a></p>
+        <p class="mt-2 text-sm text-slate-400">Phone: <a class="text-[color:var(--accent-1)]" href="tel:+916360033129">+91 63600 33129</a></p>
+
+        <div class="mt-4 flex gap-3 text-sm">
+          <a class="text-slate-400 hover:text-white" href="https://www.facebook.com">Facebook</a>
+          <a class="text-slate-400 hover:text-white" href="https://www.instagram.com">Instagram</a>
+          <a class="text-slate-400 hover:text-white" href="https://www.youtube.com">YouTube</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mt-2 text-center pb-8">
+      <p>© <span id="year"></span> Photoyana. Terms &amp; Conditions | Privacy Policy</p>
+    </div>
+  </footer>
+
+  <script>
+    (function(){
+      const mobileBtn = document.getElementById('mobileMenuBtn');
+      const mobileMenu = document.getElementById('mobileMenu');
+      if (mobileBtn) {
+        mobileBtn.addEventListener('click', () => mobileMenu.classList.toggle('hidden'));
+        mobileBtn.addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ' ') mobileMenu.classList.toggle('hidden'); });
+      }
+
+      document.getElementById('year').textContent = new Date().getFullYear();
+
+      document.querySelectorAll('[data-target]').forEach(el => {
+        el.addEventListener('click', () => {
+          const t = el.getAttribute('data-target');
+          if (!t) return;
+          const target = document.querySelector(t);
+          if (target) target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        });
+        el.addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ' ') el.click(); });
+      });
+
+      document.querySelectorAll('[data-href]').forEach(el => {
+        el.addEventListener('click', () => {
+          const href = el.getAttribute('data-href');
+          if (!href) return;
+          window.location.href = href;
+        });
+        el.addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ' ') el.click(); });
+      });
+
+      document.addEventListener('keydown', function (e) {
+        if (e.key === 'Tab') document.body.classList.add('keyboard-nav');
+      });
+
+      const observer = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('in-view');
+            observer.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.12 });
+      document.querySelectorAll('.animated').forEach((el, i) => {
+        el.style.transitionDelay = `${i * 80}ms`;
+        observer.observe(el);
+      });
+
+      const fallback = (img) => {
+        img.onerror = null;
+        const seed = img.getAttribute('data-seed') || Math.floor(Math.random()*10000);
+        img.src = 'https://picsum.photos/seed/' + seed + '/1200/900';
+      };
+      document.querySelectorAll('img').forEach((img, idx) => {
+        if (!img.getAttribute('data-seed')) img.setAttribute('data-seed', 2000 + idx);
+        img.addEventListener('error', () => fallback(img));
+      });
+
+      document.querySelectorAll('.project-card').forEach(card => {
+        card.addEventListener('keydown', (e) => {
+          if (e.key === ' '){ e.preventDefault(); card.click(); }
+        });
+      });
+
+      const phrases = ["Colour-forward stories.", "Cinematic wedding edits.", "Editorial & lifestyle work."];
+      const target = document.getElementById('typerLine');
+      let pi = 0, ci = 0, deleting = false;
+      function typerTick(){
+        const phrase = phrases[pi];
+        if (!deleting) {
+          target.textContent = phrase.slice(0, ci+1);
+          ci++;
+          if (ci === phrase.length) { deleting = true; setTimeout(typerTick, 1200); return; }
+        } else {
+          target.textContent = phrase.slice(0, ci-1);
+          ci--;
+          if (ci === 0) { deleting = false; pi = (pi+1) % phrases.length; }
+        }
+        setTimeout(typerTick, deleting ? 40 : 80);
+      }
+      if (target) { typerTick(); }
+
+      const tObserver = new IntersectionObserver((entries) => {
+        entries.forEach(en => {
+          if (en.isIntersecting) {
+            en.target.classList.add('in-view');
+            tObserver.unobserve(en.target);
+          }
+        });
+      }, {threshold:0.18});
+      document.querySelectorAll('[data-inview]').forEach(el => tObserver.observe(el));
+
+      const subBtn = document.getElementById('subscribeBtn');
+      const emailField = document.getElementById('emailField');
+      if (subBtn && emailField){
+        subBtn.addEventListener('click', () => {
+          const v = emailField.value.trim();
+          if (!v || !v.includes('@')) {
+            emailField.focus();
+            emailField.setAttribute('aria-invalid','true');
+            subBtn.textContent = 'Enter valid email';
+            setTimeout(()=> subBtn.textContent = 'Subscribe',1400);
+            return;
+          }
+          subBtn.textContent = 'Subscribed ✓';
+          subBtn.disabled = true;
+          emailField.setAttribute('disabled','');
+        });
+      }
+
+      const carousel = document.querySelector('.feat-carousel');
+      if (carousel) {
+        carousel.addEventListener('keydown', (e) => {
+          if (e.key === 'ArrowRight') carousel.scrollBy({ left: 340, behavior:'smooth' });
+          if (e.key === 'ArrowLeft') carousel.scrollBy({ left: -340, behavior:'smooth' });
+        });
+      }
+    })();
+  </script>
+</body>
+</html>

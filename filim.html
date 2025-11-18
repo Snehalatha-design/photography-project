@@ -1,0 +1,917 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Photoyana — Films</title>
+    <meta name="description"
+        content="Photoyana films — cinematic short films, behind-the-scenes and film photography." />
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700;800&family=Poppins:wght@300;400;600;700;800&display=swap"
+        rel="stylesheet">
+    <style>
+        :root {
+            --accent-1: #ff356b;
+            --accent-2: #ff9a6b;
+            --muted: #64748b;
+            --glass: rgba(255, 255, 255, 0.6);
+            --section-gap: 50px;
+        }
+
+        html,
+        body {
+            height: 100%
+        }
+
+        body {
+            font-family: 'Inter', 'Poppins', system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+            color: #071024;
+            background: linear-gradient(180deg, #fff 0%, #fbfbff 100%);
+            margin: 0;
+            -webkit-font-variant-ligatures: common-ligatures;
+            -moz-font-feature-settings: "liga" 1;
+        }
+
+        main {
+            max-width: 1100px;
+            margin: 0 auto;
+            padding: 100px 20px 56px;
+            box-sizing: border-box;
+        }
+
+        header {
+            position: sticky;
+            top: 0;
+            left: 0;
+            right: 0;
+            z-index: 50;
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(6px);
+            border-bottom: 1px solid rgba(15, 23, 42, 0.04);
+        }
+
+        .page-offset {
+            padding-top: 72px
+        }
+
+        h1 {
+            font-size: 48px;
+            line-height: 1.02;
+            margin: 0;
+            font-weight: 800;
+        }
+
+        h2 {
+            font-size: 36px;
+            font-weight: 800;
+            margin: 0;
+        }
+
+        h3 {
+            font-size: 24px;
+            font-weight: 800;
+            margin: 0;
+        }
+
+        h4,
+        h5,
+        h6 {
+            font-size: 20px;
+            font-weight: 700;
+            margin: 0;
+        }
+
+        p,
+        span {
+            font-size: 16px;
+            line-height: 1.5;
+            margin: 0;
+        }
+
+        footer {
+            font-size: 17px;
+        }
+
+        .films-hero {
+            display: grid;
+            grid-template-columns: 1fr 420px;
+            gap: 28px;
+            align-items: start;
+        }
+
+        @media (max-width:1100px) {
+            .films-hero {
+                grid-template-columns: 1fr 360px;
+            }
+        }
+
+        @media (max-width:980px) {
+            .films-hero {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .hero-card {
+            border-radius: 16px;
+            overflow: hidden;
+            box-shadow: 0 28px 60px rgba(2, 6, 23, 0.10);
+            background: linear-gradient(180deg, rgba(255, 255, 255, 0.86), rgba(255, 255, 255, 0.72));
+            padding: 26px;
+            box-sizing: border-box;
+        }
+
+        .badge {
+            display: inline-block;
+            padding: 8px 12px;
+            border-radius: 999px;
+            background: linear-gradient(90deg, var(--accent-1), var(--accent-2));
+            color: white;
+            font-weight: 700;
+            font-size: 13px
+        }
+
+        .hero-title {
+            margin-top: 12px;
+            font-size: 48px;
+        }
+
+        .hero-sub {
+            color: var(--muted);
+            margin-top: 8px;
+            font-size: 16px;
+        }
+
+        .poster-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 12px;
+            margin-top: 18px
+        }
+
+        @media (max-width:640px) {
+            .poster-grid {
+                grid-template-columns: repeat(2, 1fr)
+            }
+        }
+
+        .poster {
+            position: relative;
+            height: 120px;
+            border-radius: 10px;
+            overflow: hidden;
+        }
+
+        .poster img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transform: scale(1.02);
+            transition: transform .45s ease, filter .45s ease
+        }
+
+        .poster:hover img {
+            transform: scale(1.06) rotate(-0.4deg)
+        }
+
+        .poster span {
+            position: absolute;
+            left: 12px;
+            bottom: 12px;
+            font-weight: 700;
+            color: white;
+            text-shadow: 0 8px 20px rgba(2, 6, 23, 0.6);
+            font-size: 14px;
+        }
+
+        .reel-wrap {
+            position: relative;
+            margin-top: 12px;
+        }
+
+        .reel {
+            margin-top: 8px;
+            display: flex;
+            gap: 14px;
+            overflow: auto;
+            padding-bottom: 12px;
+            -webkit-overflow-scrolling: touch;
+            scroll-behavior: smooth;
+            padding: 8px 36px;
+        }
+
+        .reel::-webkit-scrollbar {
+            display: none;
+        }
+
+        .reel {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+
+        .reel-item {
+            min-width: 300px;
+            border-radius: 14px;
+            overflow: hidden;
+            box-shadow: 0 18px 40px rgba(2, 6, 23, 0.06);
+            background: #fff;
+            flex: 0 0 300px;
+        }
+
+        .reel-thumb {
+            height: 180px;
+            width: 100%;
+            object-fit: cover;
+            display: block
+        }
+
+        .reel-body {
+            padding: 12px
+        }
+
+        .reel-meta {
+            color: var(--muted);
+            font-size: 13px;
+            margin-top: 8px
+        }
+
+        .reel-arrow {
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            width: 36px;
+            height: 36px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 999px;
+            background: rgba(255, 255, 255, 0.95);
+            box-shadow: 0 6px 20px rgba(2, 6, 23, 0.08);
+            border: 1px solid rgba(2, 6, 23, 0.06);
+            cursor: pointer;
+            transition: transform .15s ease;
+            z-index: 10;
+        }
+
+        .reel-arrow:active {
+            transform: translateY(-50%) scale(.98)
+        }
+
+        .reel-arrow.left {
+            left: 6px;
+        }
+
+        .reel-arrow.right {
+            right: 6px;
+        }
+
+        .split-feature {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 18px;
+            margin-top: 36px;
+            align-items: center
+        }
+
+        @media (max-width:980px) {
+            .split-feature {
+                grid-template-columns: 1fr
+            }
+        }
+
+        .split-video {
+            height: 320px;
+            border-radius: 14px;
+            overflow: hidden;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: linear-gradient(180deg, #000, #111);
+            color: white
+        }
+
+        .split-copy {
+            padding: 18px
+        }
+
+        .pill {
+            display: inline-block;
+            padding: 8px 10px;
+            border-radius: 999px;
+            background: rgba(255, 53, 107, 0.09);
+            border: 1px solid rgba(255, 53, 107, 0.06);
+            font-weight: 700
+        }
+
+        .bts {
+            margin-top: 34px;
+            background: linear-gradient(90deg, rgba(255, 53, 107, 0.03), rgba(255, 154, 107, 0.02));
+            padding: 18px;
+            border-radius: 12px
+        }
+
+        .bts-row {
+            display: flex;
+            gap: 12px;
+            align-items: center;
+            flex-wrap: wrap
+        }
+
+        .bts-photo {
+            width: 120px;
+            height: 84px;
+            border-radius: 10px;
+            overflow: hidden;
+            flex: 0 0 120px
+        }
+
+        .bts-photo img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover
+        }
+
+        .tech-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 12px;
+            margin-top: 22px
+        }
+
+        @media (max-width:980px) {
+            .tech-grid {
+                grid-template-columns: repeat(2, 1fr)
+            }
+        }
+
+        .tech-card {
+            padding: 12px;
+            border-radius: 10px;
+            background: rgba(255, 255, 255, 0.9);
+            box-shadow: 0 10px 30px rgba(2, 6, 23, 0.04);
+            text-align: center
+        }
+
+        .tech-card span {
+            display: block;
+            font-weight: 700
+        }
+
+        .cta {
+            margin-top: 36px;
+            border-radius: 12px;
+            background: linear-gradient(90deg, var(--accent-1), var(--accent-2));
+            color: white;
+            padding: 20px;
+            display: flex;
+            gap: 12px;
+            align-items: center;
+            justify-content: space-between
+        }
+
+        @media (max-width:640px) {
+            .cta {
+                flex-direction: column;
+                text-align: center
+            }
+        }
+
+        .fade-up {
+            transform: translateY(18px);
+            opacity: 0;
+            transition: transform .6s cubic-bezier(.2, .9, .2, 1), opacity .6s ease
+        }
+
+        .fade-up.in-view {
+            transform: none;
+            opacity: 1
+        }
+
+        main>section {
+            margin-top: var(--section-gap);
+            padding-top: 0;
+            padding-bottom: 0;
+        }
+
+        .muted {
+            color: var(--muted);
+        }
+
+        .focus-ring:focus {
+            outline: 3px solid rgba(99, 102, 241, 0.12);
+            outline-offset: 3px;
+            border-radius: 6px;
+        }
+
+        .btn-accent {
+            background: linear-gradient(90deg, var(--accent-1), var(--accent-2));
+            color: white;
+            padding: 8px 12px;
+            border-radius: 8px;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            font-weight: 700;
+            text-decoration: none;
+            border: none;
+            cursor: pointer;
+        }
+
+        @media (max-width:420px) {
+            .hero-title {
+                font-size: 36px;
+            }
+
+            h1 {
+                font-size: 36px;
+            }
+
+            .reel-item {
+                min-width: 260px;
+                flex: 0 0 260px;
+            }
+
+            .films-hero {
+                gap: 18px;
+            }
+
+            main {
+                padding: 80px 14px 48px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <header class="fixed top-0 left-0 right-0 z-50 bg-white/95 backdrop-blur-sm border-b">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-16">
+                <div class="flex items-center gap-3 cursor-pointer focus-ring" role="link" tabindex="0"
+                    data-href="index.html" aria-label="Photoyana home">
+                    <span
+                        class="w-12 h-12 bg-gradient-to-br from-slate-800 to-slate-700 text-white rounded-lg flex items-center justify-center font-bold">P</span>
+                    <div class="hidden sm:block">
+                        <h6 class="text-lg font-extrabold leading-none">Photoyana</h6>
+                        <p class="text-xs text-slate-500 -mt-0.5">Capturing hearts, creating memories</p>
+                    </div>
+                </div>
+
+                <nav class="hidden md:flex items-center gap-6 text-sm font-medium" aria-label="Main navigation">
+                    <span class="cursor-pointer hover:text-slate-900 focus-ring" data-href="service.html" role="link"
+                        tabindex="0">Services</span>
+                    <span class="cursor-pointer hover:text-slate-900 focus-ring" data-href="portfolio.html" role="link"
+                        tabindex="0">Portfolio</span>
+                    <span class="cursor-pointer hover:text-slate-900 focus-ring" data-href="filim.html" role="link"
+                        tabindex="0">Films</span>
+                    <span class="cursor-pointer hover:text-slate-900 focus-ring" data-href="about.html" role="link"
+                        tabindex="0">About</span>
+                </nav>
+
+                <div class="flex items-center gap-3">
+                    <div class="hidden sm:flex gap-3 items-center">
+                        <a class="focus-ring transform transition-all duration-200 hover:scale-110"
+                            href="https://www.facebook.com" aria-label="Facebook">
+                            <svg xmlns="http://www.w3.org/2000/svg" class="w-6 h-6" viewBox="0 0 24 24">
+                                <defs>
+                                    <linearGradient id="g1" x1="0" x2="1">
+                                        <stop offset="0" stop-color="#1877F2" />
+                                        <stop offset="1" stop-color="#0E5DD6" />
+                                    </linearGradient>
+                                </defs>
+                                <rect rx="4" width="24" height="24" fill="url(#g1)"></rect>
+                                <path
+                                    d="M15.5 8.5h-1.2c-.3 0-.7.2-.7.6v1.1h1.9l-.3 2.1h-1.6V19h-2.1v-6.6H10v-2.1h1.5V9.6c0-1.5.9-3.6 3.4-3.6.9 0 1.8.1 1.8.1v2z"
+                                    fill="#fff" />
+                            </svg>
+                        </a>
+                        <a class="focus-ring transform transition-all duration-200 hover:scale-110"
+                            href="https://www.instagram.com" aria-label="Instagram">
+                            <svg xmlns="http://www.w3.org/2000/svg" class="w-6 h-6" viewBox="0 0 24 24">
+                                <defs>
+                                    <linearGradient id="g2" x1="0" x2="1">
+                                        <stop offset="0" stop-color="#f09433" />
+                                        <stop offset="1" stop-color="#cc2b5e" />
+                                    </linearGradient>
+                                </defs>
+                                <rect rx="5" width="24" height="24" fill="url(#g2)"></rect>
+                                <path
+                                    d="M12 7.2A4.8 4.8 0 1 0 16.8 12 4.8 4.8 0 0 0 12 7.2zm0 7.9a3.1 3.1 0 1 1 3.1-3.1A3.1 3.1 0 0 1 12 15.1z"
+                                    fill="#fff" />
+                            </svg>
+                        </a>
+                        <a class="focus-ring transform transition-all duration-200 hover:scale-110"
+                            href="https://wa.me/916360033129" aria-label="WhatsApp">
+                            <svg xmlns="http://www.w3.org/2000/svg" class="w-6 h-6" viewBox="0 0 24 24">
+                                <defs>
+                                    <linearGradient id="g3" x1="0" x2="1">
+                                        <stop offset="0" stop-color="#25D366" />
+                                        <stop offset="1" stop-color="#128C7E" />
+                                    </linearGradient>
+                                </defs>
+                                <rect rx="4" width="24" height="24" fill="url(#g3)"></rect>
+                                <path
+                                    d="M17.2 14.4c-.3-.1-1.9-.9-2.2-1-.3-.1-.5-.1-.8.1-.2.2-.7.8-.9 1-.2.2-.4.2-.7.1-1.3-.6-2.2-1.9-2.5-2.2-.2-.3-.02-.5.15-.7.2-.2.3-.5.5-.8.1-.3 0-.5-.1-.7-.1-.2-.8-1.7-1.1-2.3-.3-.6-.6-.5-.8-.5-.2 0-.4 0-.6 0-.2 0-.5.1-.8.4-.3.3-1 1-1 2.4 0 1.4 1 2.9 1.1 3.1.1.2 1.9 3 4.7 4.1 1.3.5 1.9.6 2.6.5.6-.1 1.8-.7 2.1-1.4.3-.7.3-1.3.2-1.5-.1-.2-.3-.3-.6-.4z"
+                                    fill="#fff" />
+                            </svg>
+                        </a>
+                    </div>
+
+                    <a class="ml-2 inline-flex items-center px-4 py-2 rounded-md text-sm font-semibold btn-accent shadow-sm focus-ring"
+                        role="button" tabindex="0" data-href="tel:+916360033129">
+                        <span>Call +91 63600 33129</span>
+                    </a>
+
+                    <button id="mobileMenuBtn"
+                        class="md:hidden inline-flex items-center justify-center p-2 rounded-md text-slate-700 hover:bg-slate-100 focus-ring"
+                        aria-label="Open menu">
+                        <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24"
+                            stroke="currentColor">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 8h16M4 16h16" />
+                        </svg>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <div id="mobileMenu" class="md:hidden hidden border-t bg-white" style="position:relative; z-index:48;">
+        <div class="px-4 pt-4 pb-6 space-y-2">
+            <span class="block py-2 cursor-pointer" data-href="service.html">Services</span>
+            <span class="block py-2 cursor-pointer" data-target="#portfolio">Portfolio</span>
+            <span class="block py-2 cursor-pointer" data-target="#films">Films</span>
+            <span class="block py-2 cursor-pointer" data-target="#about">About</span>
+        </div>
+    </div>
+
+    <main class="page-offset" role="main">
+
+        <section class="films-hero fade-up" aria-labelledby="films-hero-title">
+            <div class="hero-card">
+                <span class="badge">Films &amp; Motion</span>
+                <h1 id="films-hero-title" class="hero-title">Short films, cinematic edits &amp; film photography</h1>
+                <p class="hero-sub">We craft visual short stories — from scripted edits to documentary-style slices of
+                    life. Bold colour, tactile light and deliberate pacing.</p>
+
+                <div class="poster-grid" aria-hidden="false">
+                    <figure class="poster"><img loading="lazy" src="https://picsum.photos/id/1050/800/600"
+                            alt="Film still 1"><span>Director's Cut</span></figure>
+                    <figure class="poster"><img loading="lazy" src="https://picsum.photos/id/1051/800/600"
+                            alt="Film still 2"><span>Silent Frames</span></figure>
+                    <figure class="poster"><img loading="lazy" src="https://picsum.photos/id/1052/800/600"
+                            alt="Film still 3"><span>Colour Study</span></figure>
+                </div>
+
+                <p style="margin-top:14px; color:var(--muted);">Selected short films and cinematic edits — ideal for
+                    festivals, branded shorts and personal commissions.</p>
+
+                <div style="margin-top:16px; display:flex; gap:12px; align-items:center; flex-wrap:wrap;">
+                    <a class="btn-accent inline-flex items-center px-4 py-2 rounded-md text-sm font-semibold focus-ring"
+                        href="tel:+916360033129">Book a screening call</a>
+                    <p class="muted" style="margin:0">Or WhatsApp us for rapid booking.</p>
+                </div>
+            </div>
+
+            <aside style="padding:6px;">
+                <div class="hero-card"
+                    style="height:100%; display:flex; flex-direction:column; gap:12px; justify-content:flex-start;">
+                    <h4 style="font-weight:800;">New release</h4>
+                    <p class="muted">"Sunset Streets" — short edit</p>
+                    <div style="border-radius:10px; overflow:hidden; box-shadow:0 12px 30px rgba(2,6,23,0.06);">
+                        <img loading="lazy" alt="Sunset Streets" src="https://picsum.photos/id/1043/800/540"
+                            style="width:100%; height:180px; object-fit:cover; display:block" />
+                    </div>
+                    <p style="margin-top:6px; color:var(--muted)">A 4-minute edit exploring dusk light and city
+                        movement. Available for festivals and commissions.</p>
+                    <p style="margin-top:auto; font-weight:700; color:var(--accent-1)">Watch highlights • Request full
+                        cut</p>
+                </div>
+            </aside>
+        </section>
+
+        <section class="fade-up" aria-labelledby="reel-heading">
+            <h2 id="reel-heading" style="margin-top:0; font-weight:800">Reel &amp; Selected Cuts</h2>
+            <p class="muted" style="margin-top:8px">Fast preview of recent edits — use arrow keys or the arrows to
+                navigate the reel.</p>
+
+            <div class="reel-wrap" tabindex="0" role="region" aria-label="Films reel region">
+                <button class="reel-arrow left" aria-label="Scroll left" title="Scroll left">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none"
+                        stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M15 18l-6-6 6-6" />
+                    </svg>
+                </button>
+
+                <div class="reel" tabindex="0" role="region" aria-label="Films reel">
+                    <article class="reel-item" role="article" aria-label="Sunset Streets">
+                        <img class="reel-thumb" loading="lazy" alt="Sunset Streets"
+                            src="https://picsum.photos/id/1043/1000/600" />
+                        <div class="reel-body">
+                            <h3 style="margin:0">Sunset Streets</h3>
+                            <p class="reel-meta">Duration: 4:12 • Genre: Cinematic • Year: 2025</p>
+                            <p class="muted" style="margin-top:8px">Warm, kinetic edit focusing on silhouettes and
+                                colour transitions.</p>
+                        </div>
+                    </article>
+
+                    <article class="reel-item" role="article" aria-label="R &amp; A Highlights">
+                        <img class="reel-thumb" loading="lazy" alt="R &amp; A Highlights"
+                            src="https://picsum.photos/id/1025/1000/600" />
+                        <div class="reel-body">
+                            <h3 style="margin:0">R &amp; A — Wedding Cut</h3>
+                            <p class="reel-meta">Duration: 6:50 • Genre: Documentary • Year: 2025</p>
+                            <p class="muted" style="margin-top:8px">A paced documentary highlight reel with close,
+                                emotional moments.</p>
+                        </div>
+                    </article>
+
+                    <article class="reel-item" role="article" aria-label="Market Mornings">
+                        <img class="reel-thumb" loading="lazy" alt="Market Mornings"
+                            src="https://picsum.photos/id/1016/1000/600" />
+                        <div class="reel-body">
+                            <h3 style="margin:0">Market Mornings</h3>
+                            <p class="reel-meta">Duration: 3:05 • Genre: Documentary • Year: 2024</p>
+                            <p class="muted" style="margin-top:8px">A short documentary slice celebrating small rituals
+                                and colour.</p>
+                        </div>
+                    </article>
+                </div>
+
+                <button class="reel-arrow right" aria-label="Scroll right" title="Scroll right">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none"
+                        stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M9 6l6 6-6 6" />
+                    </svg>
+                </button>
+            </div>
+        </section>
+
+        <section class="split-feature fade-up" aria-labelledby="feature-heading">
+            <div class="split-video" role="img" aria-label="Film frame mockup">
+                <img loading="lazy" alt="Film frame" src="https://picsum.photos/id/1060/1000/640"
+                    style="width:100%; height:100%; object-fit:cover; display:block">
+            </div>
+            <div class="split-copy">
+                <span class="pill">Director: Sneha Latha</span>
+                <h3 id="feature-heading" style="margin-top:12px; font-weight:800">Director's statement</h3>
+                <p class="muted" style="margin-top:8px">Our films are composed like frames of a larger photograph — we
+                    think in light, colour and rhythm. Each cut is an attempt to preserve a tactile memory.</p>
+
+                <h4 style="margin-top:14px; font-weight:800">Approach</h4>
+                <p class="muted" style="margin-top:8px">We combine scripted beats with documentary spontaneity, pulling
+                    from editorial photography language to shape motion edits.</p>
+
+                <h5 style="margin-top:12px; font-weight:700">Formats</h5>
+                <p class="muted" style="margin-top:6px">Short form (1–6 mins) • Festival edits • Brand films • Wedding
+                    highlights</p>
+            </div>
+        </section>
+
+        <section class="bts fade-up" aria-labelledby="bts-heading">
+            <h4 id="bts-heading" style="font-weight:800">Behind the scenes</h4>
+            <p class="muted" style="margin-top:8px">A small glimpse of our set life — lights, lenses and candid moments.
+            </p>
+
+            <div class="bts-row" style="margin-top:12px;">
+                <figure class="bts-photo"><img loading="lazy" alt="bts 1" src="https://picsum.photos/id/1032/600/400">
+                </figure>
+                <figure class="bts-photo"><img loading="lazy" alt="bts 2" src="https://picsum.photos/id/1033/600/400">
+                </figure>
+                <figure class="bts-photo"><img loading="lazy" alt="bts 3" src="https://picsum.photos/id/1034/600/400">
+                </figure>
+                <figure class="bts-photo"><img loading="lazy" alt="bts 4" src="https://picsum.photos/id/1035/600/400">
+                </figure>
+
+                <div style="flex:1 1 300px; min-width:220px;">
+                    <p class="muted">We travel light and shoot with purpose — compact crews, intentional lighting and a
+                        focus on portrait-driven motion.</p>
+                    <p style="margin-top:10px; font-weight:700">Interested in a BTS package? Ask about multi-camera
+                        options.</p>
+                </div>
+            </div>
+        </section>
+
+        <section class="fade-up" aria-labelledby="tech-heading">
+            <h4 id="tech-heading" style="font-weight:800; margin-top:0;">Gear &amp; format</h4>
+            <p class="muted" style="margin-top:8px">We work across cinema, mirrorless and film formats depending on the
+                edit's needs.</p>
+
+            <div class="tech-grid" role="list" aria-label="Equipment list">
+                <div class="tech-card" role="listitem"><span>Arri Alexa Mini</span>
+                    <p class="muted" style="margin-top:6px">Cinema feel • High dynamic range</p>
+                </div>
+                <div class="tech-card" role="listitem"><span>Sony FX6 / A7</span>
+                    <p class="muted" style="margin-top:6px">Compact mirrorless • Versatile</p>
+                </div>
+                <div class="tech-card" role="listitem"><span>Vintage Film</span>
+                    <p class="muted" style="margin-top:6px">35mm stills and motion • Textured grain</p>
+                </div>
+                <div class="tech-card" role="listitem"><span>Prime Lenses</span>
+                    <p class="muted" style="margin-top:6px">Sharp portraits • Creamy bokeh</p>
+                </div>
+            </div>
+        </section>
+
+        <section class="cta fade-up" aria-labelledby="cta-heading">
+            <div>
+                <h3 id="cta-heading" style="margin:0; font-weight:800">Ready to make a short film?</h3>
+                <p class="muted" style="margin-top:6px">We offer consultation, pre-production and shooting packages
+                    tailored to your story.</p>
+            </div>
+            <div style="display:flex; gap:10px; align-items:center;">
+                <a class="focus-ring" href="mailto:info@photoyana.com"
+                    style="background:transparent; color:white; font-weight:700; text-decoration:underline; padding:8px 12px; border-radius:8px">Email
+                    us</a>
+                <a class="focus-ring" href="tel:+916360033129"
+                    style="background:rgba(0,0,0,0.08); color:white; padding:10px 14px; border-radius:8px; font-weight:700; text-decoration:none">Call
+                    +91 63600 33129</a>
+            </div>
+        </section>
+
+        <section style="margin-top:12px;">
+            <h5 style="font-weight:800">Stay updated</h5>
+            <p class="muted" style="margin-top:8px">Sign up for film drops and edit releases.</p>
+            <div style="margin-top:12px; display:flex; gap:10px; align-items:center; flex-wrap:wrap">
+                <div style="flex:1 1 320px; position:relative">
+                    <input class="news-field" id="emailField" type="email" placeholder=" " aria-label="Email address"
+                        style="width:100%; padding:12px 14px; border-radius:8px; border:1px solid rgba(2,6,23,0.06); box-sizing:border-box;" />
+                    <label class="news-label" for="emailField"
+                        style="position:absolute; left:14px; top:8px; pointer-events:none; color:var(--muted); font-size:13px">Enter
+                        your email for updates</label>
+                </div>
+                <button id="subscribeBtn"
+                    class="btn-accent inline-flex items-center px-4 py-2 rounded-md text-sm font-semibold focus-ring">Subscribe</button>
+            </div>
+        </section>
+
+    </main>
+
+    <footer class="bg-slate-900 text-slate-200 mt-10">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 grid grid-cols-1 md:grid-cols-3 gap-8">
+            <div>
+                <div class="flex items-center gap-3">
+                    <span
+                        class="w-10 h-10 bg-white/10 rounded-md flex items-center justify-center text-white font-bold">P</span>
+                    <div>
+                        <h5 class="font-extrabold">Photoyana</h5>
+                        <p class="text-xs text-slate-400">Captured hearts, endless promise</p>
+                    </div>
+                </div>
+                <p class="mt-4 text-sm text-slate-400">Photoyana is a team of professional photographers and editors
+                    dedicated to bright, cinematic photography in Bangalore.</p>
+            </div>
+
+            <div>
+                <h5 class="font-semibold">Quick Links</h5>
+                <div class="mt-3 space-y-2 text-sm text-slate-400">
+                    <span class="block cursor-pointer hover:text-white focus-ring"
+                        data-target="#packages">Packages</span>
+                    <span class="block cursor-pointer hover:text-white focus-ring"
+                        data-target="#portfolio">Portfolio</span>
+                    <span class="block cursor-pointer hover:text-white focus-ring" data-target="#contact">Contact</span>
+                </div>
+            </div>
+
+            <div>
+                <h5 class="font-semibold">Contact</h5>
+                <p class="mt-3 text-sm text-slate-400">29, 1st floor, 2nd cross road, Giri Nagar, Bengaluru, Karnataka
+                    560085</p>
+                <p class="mt-2 text-sm text-slate-400">Email: <a class="text-[color:var(--accent-1)]"
+                        href="mailto:info@photoyana.com">info@photoyana.com</a></p>
+                <p class="mt-2 text-sm text-slate-400">Phone: <a class="text-[color:var(--accent-1)]"
+                        href="tel:+916360033129">+91 63600 33129</a></p>
+
+                <div class="mt-4 flex gap-3 text-sm">
+                    <a class="text-slate-400 hover:text-white" href="https://www.facebook.com">Facebook</a>
+                    <a class="text-slate-400 hover:text-white" href="https://www.instagram.com">Instagram</a>
+                    <a class="text-slate-400 hover:text-white" href="https://www.youtube.com">YouTube</a>
+                </div>
+            </div>
+        </div>
+
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mt-2 text-center pb-8">
+            <p>© <span id="year"></span> Photoyana. Terms &amp; Conditions | Privacy Policy</p>
+        </div>
+    </footer>
+
+    <script>
+        (function () {
+            const mobileBtn = document.getElementById('mobileMenuBtn');
+            const mobileMenu = document.getElementById('mobileMenu');
+            if (mobileBtn) {
+                mobileBtn.addEventListener('click', () => mobileMenu.classList.toggle('hidden'));
+                mobileBtn.addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ' ') mobileMenu.classList.toggle('hidden'); });
+            }
+
+            document.getElementById('year').textContent = new Date().getFullYear();
+
+            document.querySelectorAll('[data-target]').forEach(el => {
+                el.addEventListener('click', () => {
+                    const t = el.getAttribute('data-target');
+                    if (!t) return;
+                    const target = document.querySelector(t);
+                    if (target) target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                });
+                el.addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ' ') el.click(); });
+            });
+
+            document.querySelectorAll('[data-href]').forEach(el => {
+                el.addEventListener('click', () => {
+                    const href = el.getAttribute('data-href');
+                    if (!href) return;
+                    window.location.href = href;
+                });
+                el.addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ' ') el.click(); });
+            });
+
+            document.addEventListener('keydown', function (e) {
+                if (e.key === 'Tab') document.body.classList.add('keyboard-nav');
+            });
+
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('in-view');
+                        observer.unobserve(entry.target);
+                    }
+                });
+            }, { threshold: 0.12 });
+            document.querySelectorAll('.fade-up').forEach((el, i) => {
+                el.style.transitionDelay = `${i * 90}ms`;
+                observer.observe(el);
+            });
+
+            const fallback = (img) => {
+                img.onerror = null;
+                const seed = img.getAttribute('data-seed') || Math.floor(Math.random() * 10000);
+                img.src = 'https://picsum.photos/seed/' + seed + '/1200/900';
+            };
+            document.querySelectorAll('img').forEach((img, idx) => {
+                if (!img.getAttribute('data-seed')) img.setAttribute('data-seed', 3000 + idx);
+                img.addEventListener('error', () => fallback(img));
+            });
+
+            document.querySelectorAll('.reel').forEach(carousel => {
+                carousel.addEventListener('keydown', (e) => {
+                    if (e.key === 'ArrowRight') carousel.scrollBy({ left: 340, behavior: 'smooth' });
+                    if (e.key === 'ArrowLeft') carousel.scrollBy({ left: -340, behavior: 'smooth' });
+                });
+            });
+
+            const subBtn = document.getElementById('subscribeBtn');
+            const emailField = document.getElementById('emailField');
+            if (subBtn && emailField) {
+                subBtn.addEventListener('click', () => {
+                    const v = emailField.value.trim();
+                    if (!v || !v.includes('@')) {
+                        emailField.focus();
+                        emailField.setAttribute('aria-invalid', 'true');
+                        subBtn.textContent = 'Enter valid email';
+                        setTimeout(() => subBtn.textContent = 'Subscribe', 1400);
+                        return;
+                    }
+                    subBtn.textContent = 'Subscribed ✓';
+                    subBtn.disabled = true;
+                    emailField.setAttribute('disabled', '');
+                });
+            }
+
+            const reelWrap = document.querySelector('.reel-wrap');
+            const reel = document.querySelector('.reel');
+            const leftBtn = document.querySelector('.reel-arrow.left');
+            const rightBtn = document.querySelector('.reel-arrow.right');
+
+            function scrollReel(amount) {
+                if (!reel) return;
+                reel.scrollBy({ left: amount, behavior: 'smooth' });
+            }
+
+            if (leftBtn) {
+                leftBtn.addEventListener('click', () => scrollReel(-340));
+                leftBtn.addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); scrollReel(-340); } });
+            }
+            if (rightBtn) {
+                rightBtn.addEventListener('click', () => scrollReel(340));
+                rightBtn.addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); scrollReel(340); } });
+            }
+
+            function updateArrows() {
+                if (!reel) return;
+                const maxScroll = reel.scrollWidth - reel.clientWidth;
+                if (reel.scrollLeft <= 10) leftBtn.style.opacity = 0.45; else leftBtn.style.opacity = 1;
+                if (reel.scrollLeft >= maxScroll - 10) rightBtn.style.opacity = 0.45; else rightBtn.style.opacity = 1;
+            }
+            if (reel) {
+                reel.addEventListener('scroll', updateArrows);
+                window.addEventListener('resize', updateArrows);
+                updateArrows();
+            }
+
+        })();
+    </script>
+</body>
+
+</html>
